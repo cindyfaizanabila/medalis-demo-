@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* DESIGN.md */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --navy-soft: #eaf0f8;
+  --gold-soft: #f2e3b8;
+  --primary: #1e3a6e;
+  --gold: #e3ae1f;
+  --gold-text: #8a5e06;
+  --ink: #0f1b33;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --dark: #0b1530;
+  --on-dark: #f8fafc;
+  --on-dark-muted: #cbd5e1;
+  --danger: #b42318;
+  /* Tambahan dari gambar (halaman Fix), di luar DESIGN.md */
+  --kuning: #f9c434;
+  --teal: #22a3b9;
+  --oranye: #ef5a32;
+  --langit: #28c0e0;
+  --wa: #25d366;
+  --biru: #3563b0;
+  /* Ukuran huruf */
+  --t-kecil: 13px;
+  --t-sm: 14px;
+  --t-base: 16px;
+  --t-lg: 18px;
+}
+
+/* Isi yang menunggu gerak masuk tidak boleh melebarkan halaman di HP. */
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { @apply bg-bg font-sans text-ink antialiased; overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.di-gelap :focus-visible { outline-color: var(--gold); }
+section[id] { scroll-margin-top: 90px; }
+
+@layer components {
+  .tombol { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-[1.5px] px-6 text-sm font-bold transition-[filter,background-color,transform] duration-150 disabled:cursor-not-allowed disabled:opacity-50; }
+  .tombol-utama { @apply tombol border-gold bg-gold text-ink hover:brightness-95; }
+  .tombol-sekunder { @apply tombol border-primary bg-surface text-primary hover:bg-navy-soft; }
+  .kartu { @apply rounded-2xl border border-line bg-surface; }
+  .judul-bagian { @apply text-xl font-bold leading-tight lg:text-2xl; }
+  .tag { @apply inline-flex items-center rounded-full bg-gold-soft px-2.5 py-1 text-kecil font-medium leading-none text-ink; }
+}
+
+dialog::backdrop { background: rgba(11, 21, 48, 0.5); }
+
+/* ---------- Gerak ----------
+   Elemen ber-data-gerak bergerak dari keadaan awal (lihat src/lib/gerak.ts) ke tampilan aslinya.
+   Di dalam [data-adegan], geraknya menunggu sampai adegan itu masuk layar (PengamatGerak).
+   Tanpa JavaScript, semuanya langsung tampil. */
+:root {
+  --halus: cubic-bezier(.16, .84, .3, 1);
+  --pegas: cubic-bezier(.2, 1.35, .4, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --pegas: linear(0, .1643 2.5%, .3487 5%, .5281 7.5%, .6869 10%, .9201 15%, 1.0416 20%, 1.0829 25%, 1.0795 30%, 1.0593 35%, 1.0369 40%, 1.0056 50%, .9966 60%, .9976 70%, .9994 80%, 1); }
+}
+@keyframes gerak {
+  from { opacity: var(--o, 0); translate: var(--x, 0) var(--y, 0); scale: var(--s, 1); rotate: var(--r, 0deg); }
+}
+@keyframes isi-progres { from { transform: scaleX(0); } }
+@keyframes tumbuh { from { transform: scaleY(0); } }
+@keyframes goyang { 25% { translate: -10px 0; } 50% { translate: 10px 0; } 75% { translate: -6px 0; } }
+@keyframes redup { from { opacity: 0; } }
+[data-gerak] { animation: gerak var(--lama, 700ms) var(--mudah, var(--halus)) var(--tunda, 0ms) backwards; }
+.isi-progres { transform-origin: left; animation: isi-progres 700ms var(--halus) 300ms backwards; }
+.batang { transform-origin: bottom; animation: tumbuh 600ms var(--halus) var(--tunda, 0ms) backwards; }
+html.js [data-adegan]:not([data-tampil]) :is([data-gerak], .isi-progres, .batang, .tombol-wa, .wa-tulisan) { animation-play-state: paused; }
+@media (max-width: 767px) {
+  @keyframes gerak {
+    from { opacity: var(--o, 0); translate: calc(var(--x, 0px) / 3) calc(var(--y, 0px) / 2); scale: var(--s, 1); }
+  }
+}
+
+.goyang { animation: goyang 400ms ease-in-out; }
+.naik { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+@media (hover: hover) { .naik:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(15, 27, 51, 0.16); } }
+
+dialog[open] { animation: gerak 220ms var(--halus); --y: 16px; }
+dialog[open]::backdrop { animation: redup 200ms ease-out; }
+
+:root { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: clip; transition: block-size 200ms ease-out, content-visibility 200ms allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
+/* ---------- Navbar ---------- */
+/* Garis kuning tumbuh dari kiri ke kanan. */
+.tautan-nav { position: relative; display: block; padding-block: 6px; transition: color 200ms ease-out; }
+.tautan-nav::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; border-radius: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 250ms ease-out; }
+.tautan-nav:is(:hover, :focus-visible) { color: var(--gold); }
+.tautan-nav:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+
+/* Tulisan Medalis: gradien emas ke navy. Kilau yang lewat tiap 4 detik hanya di navbar. */
+.tulisan-medalis {
+  --ujung: var(--primary);
+  color: transparent;
+  background: linear-gradient(90deg, #d9a520, var(--ujung));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.di-gelap .tulisan-medalis { --ujung: #e6eefb; }
+.tulisan-medalis.berkilau {
+  background: linear-gradient(105deg, transparent 43%, #fff3c9 50%, transparent 57%) 110% 0 / 250% 100% no-repeat, linear-gradient(90deg, #d9a520, var(--ujung));
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: kilau 4s ease-in-out 1s infinite;
+}
+@keyframes kilau { 40%, 100% { background-position: -10% 0, 0 0; } }
+
+/* ---------- Hero ---------- */
+/* Bawah foto mengikuti lingkaran kuning. Di atas garis 69% foto utuh, supaya lengan yang keluar lingkaran tidak terpotong. */
+.foto-hero {
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 69% no-repeat, radial-gradient(28.8% 42.3% at 50.9% 57.6%, #000 99.6%, transparent);
+  mask: linear-gradient(#000 0 0) top / 100% 69% no-repeat, radial-gradient(28.8% 42.3% at 50.9% 57.6%, #000 99.6%, transparent);
+}
+
+.tanpa-gulungan { scrollbar-width: none; }
+.tanpa-gulungan::-webkit-scrollbar { display: none; }
+.pudar-tepi { -webkit-mask: linear-gradient(90deg, transparent, #000 16px calc(100% - 16px), transparent); mask: linear-gradient(90deg, transparent, #000 16px calc(100% - 16px), transparent); }
+
+/* ---------- Tombol: hover dan klik ---------- */
+/* Klik: tombol mengecil sebentar, lalu cincin menyebar dari tepinya saat dilepas. */
+:where(button) { transition: scale 150ms ease-out; }
+:where(button:active:not(:disabled)) { scale: .95; }
+:is(.tombol, .tombol-utama, .tombol-sekunder) { --cincin: 227, 174, 31; position: relative; isolation: isolate; box-shadow: 0 0 0 14px rgba(var(--cincin), 0);
+  transition: color 250ms, background-color 150ms, filter 150ms, translate 200ms ease-out, scale 250ms var(--pegas), box-shadow 500ms ease-out; }
+.tombol-sekunder { --cincin: 53, 99, 176; }
+:is(.tombol, .tombol-utama, .tombol-sekunder):active:not(:disabled) { scale: .95; box-shadow: 0 0 0 0 rgba(var(--cincin), .75); transition: scale 80ms, box-shadow 0s; }
+
+/* Tombol bergaris terisi warna dari kiri. Tombol emas dilewati kilau sekali. */
+:is(.tombol-sekunder, .tombol-isi)::before { content: ""; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; background: var(--isi, var(--primary)); clip-path: inset(0 100% 0 0); transition: clip-path 350ms var(--halus); }
+.tombol-utama::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .6) 50%, transparent 58%) 115% 0 / 250% 100% no-repeat; }
+.tombol-bulat { transition: scale 150ms ease-out, background-color 200ms, color 200ms; }
+@media (hover: hover) {
+  :is(.tombol, .tombol-utama, .tombol-sekunder):hover:not(:disabled) { translate: 0 -2px; }
+  :is(.tombol-sekunder, .tombol-isi):hover:not(:disabled) { color: var(--tulis, var(--on-dark)) !important; }
+  :is(.tombol-sekunder, .tombol-isi):hover:not(:disabled)::before { clip-path: inset(0); }
+  .tombol-utama:hover:not(:disabled)::after { background-position: -15% 0; transition: background-position 700ms ease-out; }
+  .tombol-bulat:hover:not(:disabled) { background: var(--gold); border-color: var(--gold); color: var(--ink); scale: 1.1; }
+}
+
+/* ---------- Halaman siswa ---------- */
+/* Huruf dan tombol lebih kecil daripada halaman publik, terutama di layar lebar. */
+@media (min-width: 1024px) { html:has(.ringkas) { --t-kecil: 12px; --t-sm: 13px; --t-base: 14px; --t-lg: 16px; } }
+.ringkas { font-size: var(--t-sm); line-height: 1.5; }
+.ringkas .judul-bagian { font-size: var(--t-lg); font-weight: 600; }
+.ringkas :is(.tombol, .tombol-utama, .tombol-sekunder) { min-height: 44px; padding-inline: 18px; font-size: var(--t-kecil); }
+@media (min-width: 640px) { .ringkas :is(.tombol, .tombol-utama, .tombol-sekunder) { min-height: 36px; } }
+
+/* Mode gelap: hanya di halaman siswa (yang memuat .ringkas). Halaman publik selalu terang. */
+html[data-tema="gelap"]:has(.ringkas) {
+  color-scheme: dark;
+  --bg: #0a1224;
+  --surface: #121d36;
+  --navy-soft: #1d2c4d;
+  --gold-soft: #4a3a10;
+  --primary: #a9c3f5;
+  --gold-text: #f0c04a;
+  --ink: #e8eefb;
+  --muted: #a5b3cc;
+  --line: #2a3a5c;
+  --dark: #16264a;
+  --danger: #ff9b90;
+  --kartu: #121d36;
+}
+/* Di atas warna cerah, tulisan dan isinya tetap memakai warna terang. */
+html[data-tema="gelap"]:has(.ringkas) :is(.bg-kuning, .bg-gold, .bg-teal, .bg-oranye, .bg-langit, .tombol-utama) { --ink: #0f1b33; --surface: #ffffff; --navy-soft: #eaf0f8; --primary: #1e3a6e; color: var(--ink); }
+/* Biru sebagai latar perlu lebih tua daripada biru sebagai tulisan. */
+html[data-tema="gelap"]:has(.ringkas) .bg-primary { --primary: #3f69b8; }
+html[data-tema="gelap"]:has(.ringkas) .via-primary { --primary: #1e3a6e; }
+html[data-tema="gelap"]:has(.ringkas) .tombol-sekunder { --isi: #3f69b8; }
+html[data-tema="gelap"]:has(.ringkas) .tulisan-medalis { --ujung: #e6eefb; }
+html[data-tema="gelap"]:has(.ringkas) img[src$="lengkung-kartu.svg"] { object-position: -9999px 0; background: var(--kartu); -webkit-mask: url(/assets/lengkung-kartu.svg) center / 100% 100%; mask: url(/assets/lengkung-kartu.svg) center / 100% 100%; }
+html[data-tema="gelap"]:has(.ringkas) .batang.bg-navy-soft { background: #40588f; }
+html[data-tema="gelap"]:has(.ringkas) img[src$="modul-diagram.svg"] { filter: invert(1) hue-rotate(180deg); }
+
+/* Lingkaran berpanah yang melebar memenuhi tulisan (TombolLebar.tsx) */
+.tombol-lebar { --t: 48px; position: relative; isolation: isolate; display: inline-flex; min-height: var(--t); align-items: center; padding: 0 22px 0 calc(var(--t) + 12px); border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--dasar, var(--primary)); transition: color 300ms, scale 250ms var(--pegas); }
+.tombol-lebar.kecil { --t: 40px; font-size: 13px; padding-right: 18px; }
+.tombol-lebar::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: var(--t); border-radius: inherit; background: var(--isi, var(--primary)); transition: width 450ms var(--halus); }
+.tombol-lebar svg { position: absolute; left: calc(var(--t) / 2 - 10px); width: 20px; height: 20px; translate: -3px 0; color: var(--tulis, var(--on-dark)); transition: translate 350ms var(--halus); }
+.tombol-lebar .batang-panah { transform-origin: 19px 12px; transform: scaleX(0); transition: transform 350ms var(--halus); }
+.tombol-lebar:is(:hover, :focus-visible, :active) { color: var(--tulis, var(--on-dark)); }
+.tombol-lebar:is(:hover, :focus-visible, :active)::before { width: 100%; }
+.tombol-lebar:is(:hover, :focus-visible, :active) svg { translate: 3px 0; }
+.tombol-lebar:is(:hover, :focus-visible, :active) .batang-panah { transform: none; }
+.tombol-lebar:active { scale: .94; }
+
+/* WhatsApp: lingkaran ikon muncul dulu, lalu melebar ke kanan. */
+.tombol-wa { display: inline-flex; align-items: center; height: 48px; border-radius: 999px; background: var(--wa); font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(15, 27, 51, .08), 0 0 0 14px rgba(37, 211, 102, 0);
+  transition: translate 200ms ease-out, scale 250ms var(--pegas), box-shadow 500ms ease-out; animation: wa-muncul 600ms var(--pegas) 350ms backwards; }
+.wa-ikon { display: grid; width: 48px; height: 48px; flex-shrink: 0; place-items: center; }
+.wa-tulisan { display: grid; grid-template-columns: 1fr; white-space: nowrap; animation: wa-buka 850ms var(--halus) 1150ms backwards; }
+.wa-tulisan > span { min-width: 0; overflow: hidden; line-height: 48px; }
+.wa-tulisan > span::after { content: ""; display: inline-block; width: 22px; }
+@media (hover: hover) {
+  .tombol-wa:hover { translate: 0 -2px; box-shadow: 0 12px 28px rgba(37, 211, 102, .4), 0 0 0 5px rgba(37, 211, 102, .22); }
+  .tombol-wa:hover img { animation: wa-dering 600ms ease-in-out; }
+}
+.tombol-wa:active { scale: .95; box-shadow: 0 0 0 0 rgba(37, 211, 102, .8); transition: scale 80ms, box-shadow 0s; }
+@keyframes wa-muncul { from { scale: 0; } }
+@keyframes wa-buka { from { grid-template-columns: 0fr; opacity: 0; } }
+@keyframes wa-dering { 20%, 60% { rotate: -16deg; } 40%, 80% { rotate: 16deg; } }
+
+/* ---------- Tombol kilau (TombolKilau.tsx) ---------- */
+@property --sudut { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+/* Gradien emas dan kilau yang berputar selalu tampil; bintang dan gelombang hanya saat hover. */
+.tombol-kilau::before { content: ""; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit;
+  background: radial-gradient(60% 90% at 50% 115%, #fff0b8, transparent), linear-gradient(100deg, #fbdc75, var(--gold) 55%, #d9930f); }
+/* Kilau yang berputar di tepi */
+.tombol-kilau::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 2.5px; pointer-events: none; animation: putar 2.4s linear infinite;
+  background: conic-gradient(from var(--sudut), transparent 0 62%, rgba(255, 255, 255, .55) 78%, #fff 88%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tombol-kilau .tulisan { transition: transform 250ms var(--halus); }
+.tombol-kilau .bintang { position: absolute; left: 11px; top: 50%; width: 16px; height: 20px; translate: 0 -50%; color: #fff; opacity: 0; scale: .3; transition: opacity 200ms ease-out, scale 350ms var(--pegas); }
+.bintang svg { position: absolute; right: 0; top: 1px; }
+.bintang svg + svg { inset: auto auto 0 0; }
+.tombol-kilau:is(:hover, :focus-visible):not(:active) { filter: none; animation: gelombang 1.8s linear infinite; }
+.tombol-kilau:is(:hover, :focus-visible) .tulisan { transform: translateX(7px); }
+.tombol-kilau:is(:hover, :focus-visible) .bintang { opacity: 1; scale: 1; }
+.tombol-kilau:is(:hover, :focus-visible) .bintang svg { animation: kedip 1.2s ease-in-out infinite alternate; }
+.tombol-kilau:is(:hover, :focus-visible) .bintang svg + svg { animation-delay: -.6s; }
+/* Dua gelombang yang menyebar bergantian, ditambah cahaya di bawah tombol. */
+@keyframes gelombang {
+  0% { box-shadow: 0 0 0 0 rgba(227, 174, 31, .65), 0 0 0 0 rgba(227, 174, 31, 0), 0 8px 22px rgba(227, 174, 31, .35); }
+  35% { box-shadow: 0 0 0 10px rgba(227, 174, 31, .32), 0 0 0 0 rgba(227, 174, 31, .55), 0 8px 22px rgba(227, 174, 31, .35); }
+  70% { box-shadow: 0 0 0 20px rgba(227, 174, 31, 0), 0 0 0 10px rgba(227, 174, 31, .28), 0 8px 22px rgba(227, 174, 31, .35); }
+  100% { box-shadow: 0 0 0 20px rgba(227, 174, 31, 0), 0 0 0 20px rgba(227, 174, 31, 0), 0 8px 22px rgba(227, 174, 31, .35); }
+}
+@keyframes putar { to { --sudut: 360deg; } }
+@keyframes kedip { to { opacity: .45; scale: .75; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::backdrop, ::details-content { transition: none !important; animation: none !important; }
+}
