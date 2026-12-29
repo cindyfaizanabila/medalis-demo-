@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { cariLomba, selisihHari } from "@/data/daftar-lomba";
+import { Titik } from "@/components/ui/Titik";
+import { cariLomba, hMin, selisihHari } from "@/data/daftar-lomba";
 import { riwayat } from "@/data/siswa";
 import { nilai } from "@/data/ujian";
 import { gerak } from "@/lib/gerak";
@@ -31,13 +32,14 @@ export function JadwalRiwayat() {
     <div className="grid gap-4 xl:grid-cols-2" data-adegan>
       <section className={kartu} {...gerak({ y: 24, lama: 450 })}>
         <h2 className="flex min-h-10 items-center text-lg font-semibold">Jadwal terdekat</h2>
-        <ul className="divide-y divide-line">
-          {jadwal.map((j) => (
-            <li key={j.acara} className="flex min-h-[46px] items-center gap-3">
-              <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${j.titik}`} />
-              <span className="w-12 shrink-0 text-kecil font-semibold">{j.teks.replace(" 2027", "")}</span>
+        <ul>
+          {jadwal.map((j, i) => (
+            <li key={j.acara} className="relative flex min-h-[46px] items-center gap-3">
+              {i < jadwal.length - 1 && <span aria-hidden className="absolute left-[6.5px] top-1/2 h-full w-[3px] bg-line" />}
+              <Titik warna={`var(--${j.titik.replace("bg-", "")})`} className="relative" />
+              <span className="w-14 shrink-0 text-kecil font-semibold">{j.teks.replace(" 2027", "")}</span>
               <span className="flex-1">{j.acara}</span>
-              <span className="text-kecil font-semibold text-gold-text">{selisihHari(j.tgl)} hari</span>
+              <span className="font-bold text-gold-text">{hMin(selisihHari(j.tgl))}</span>
             </li>
           ))}
         </ul>

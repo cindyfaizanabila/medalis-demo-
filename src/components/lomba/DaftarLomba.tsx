@@ -40,8 +40,8 @@ export function DaftarLomba() {
       ) : (
         <div className="kartu mt-10 p-8 text-center">
           <h2 className="text-xl font-semibold">Tidak ada lomba yang cocok</h2>
-          <p className="mt-2 text-muted">{cari ? "Coba kata lain, atau ganti jenjang dan kelas." : saring.jenjang === "TK" ? "Untuk TK sampai SD kelas 3, mulai dari permainan di Peta Belajar." : `Daftar lomba untuk ${untuk} belum diisi. Coba SMP.`}</p>
-          {!cari && saring.jenjang === "TK" && <Link href="/belajar" className="tombol-utama mt-4">Buka Peta Belajar untuk TK</Link>}
+          <p className="mt-2 text-muted">{cari ? "Coba kata lain, atau ganti jenjang dan kelas." : saring.jenjang === "TK" ? "Untuk TK sampai SD kelas 3, mulai dari permainan di Mode Anak." : `Daftar lomba untuk ${untuk} belum diisi. Coba SMP.`}</p>
+          {!cari && saring.jenjang === "TK" && <Link href="/belajar" className="tombol-utama mt-4">Coba Mode Anak</Link>}
           {cari && <button type="button" onClick={() => setCari("")} className="tombol-sekunder mt-4">Hapus pencarian</button>}
         </div>
       )}

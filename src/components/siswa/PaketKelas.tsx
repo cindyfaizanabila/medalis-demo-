@@ -1,27 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { KartuPaket } from "@/components/ui/KartuPaket";
+import { KartuLomba } from "@/components/lomba/KartuLomba";
 import { saringLomba } from "@/data/daftar-lomba";
-import { paketLomba } from "@/data/lomba";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
 import { KelasKosong } from "./KelasKosong";
 
-/** Paket populer di dashboard, mengikuti jenjang siswa. */
+/** Lomba populer di bawah dashboard, mengikuti jenjang siswa. Kartunya sama dengan Jelajah Lomba. */
 export function PaketKelas() {
-  const { kelas } = useKeadaan();
-  const ada = saringLomba(kelas).length > 0;
+  const { kelas, target } = useKeadaan();
+  const lomba = saringLomba(kelas).filter((l) => !l.selesai).slice(0, 3);
   return (
     <section data-adegan>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Paket lomba populer untuk {kelas.jenjang}</h2>
-        {ada && <Link href="/jelajah" className="flex min-h-11 items-center whitespace-nowrap font-semibold text-primary hover:underline">Lihat semua</Link>}
+        <h2 className="text-lg font-semibold">Lomba populer{kelas.jenjang && ` untuk ${kelas.jenjang}`}</h2>
+        {lomba.length > 0 && <Link href="/jelajah" className="flex min-h-11 items-center whitespace-nowrap font-semibold text-primary hover:underline">Lihat semua</Link>}
       </div>
-      {ada ? (
-        <ul className="grid gap-x-4 gap-y-14 pt-14 md:grid-cols-3">
-          {paketLomba.slice(0, 3).map((p, i) => (
-            <li key={p.nama} {...gerak({ y: 30, tunda: i * 80, lama: 500 })}><KartuPaket paket={p} tombol="sekunder" href={p.href?.replace("/lomba/", "/jelajah/") ?? "/jelajah"} /></li>
+      {lomba.length ? (
+        <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {lomba.map((l, i) => (
+            <li key={l.slug} {...gerak({ y: 30, tunda: i * 80, lama: 500 })}><KartuLomba lomba={l} href={`/jelajah/${l.slug}`} tombol="Lihat Detail" target={target.some((t) => t.slug === l.slug)} /></li>
           ))}
         </ul>
       ) : <div className="mt-3"><KelasKosong kelas={kelas} polos /></div>}

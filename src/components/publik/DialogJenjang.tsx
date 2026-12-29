@@ -8,9 +8,9 @@ import { useKeadaan } from "@/lib/keadaan";
 
 const jenjang = Object.keys(kelasPer);
 
-/** Pilihan jenjang dan kelas. Dengan `lengkap`, tombolnya ikut menampilkan kelas. Dengan `otomatis`, langsung terbuka saat halaman dimuat. */
+/** Pilihan jenjang dan kelas. Dengan `lengkap`, tombolnya ikut menampilkan kelas. Dengan `otomatis`, terbuka sendiri sekali saja, saat situs pertama kali dibuka. */
 export function DialogJenjang({ lengkap = false, otomatis = false }: { lengkap?: boolean; otomatis?: boolean }) {
-  const { saring, siap, ubah } = useKeadaan();
+  const { saring, saringTampil, siap, ubah } = useKeadaan();
   const [buka, setBuka] = useState(false);
   const [pilihan, setPilihan] = useState(saring.jenjang);
   const [kelas, setKelas] = useState(saring.kelas);
@@ -19,7 +19,7 @@ export function DialogJenjang({ lengkap = false, otomatis = false }: { lengkap?:
 
   const mulai = () => { setPilihan(saring.jenjang); setKelas(saring.kelas); setBuka(true); };
   // Menunggu pilihan tersimpan terbaca dulu, supaya yang tersorot benar.
-  useEffect(() => { if (otomatis && siap) mulai(); }, [otomatis, siap]);
+  useEffect(() => { if (otomatis && siap && !saringTampil) { mulai(); ubah({ saringTampil: true }); } }, [otomatis, siap, saringTampil]);
 
   return (
     <>

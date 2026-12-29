@@ -3,7 +3,6 @@
 import { Check, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Segera } from "@/components/ui/Segera";
 import type { Soal } from "@/data/soal";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
@@ -54,7 +53,7 @@ export function Latihan({ judul, kesiapan, soal }: { judul: string; kesiapan: nu
                   {tepat ? <Check aria-hidden size={18} /> : <X aria-hidden size={18} />}{tepat ? "Benar" : "Belum tepat"}
                 </p>
                 <p className="leading-relaxed">{s.catatan?.[dipilih] ?? s.bahas}</p>
-                {!tepat && <Segera className="min-h-11 text-kecil font-semibold text-primary">Tanya Tutor Olimpix tentang soal ini</Segera>}
+                {!tepat && <a href={`/tutor?tanya=${encodeURIComponent(s.tanya)}`} target="_blank" className="flex min-h-11 w-fit items-center text-kecil font-semibold text-primary hover:underline">Tanya Tutor Olimpix tentang soal ini<span className="sr-only"> (tab baru)</span></a>}
               </div>
             )}
           </div>

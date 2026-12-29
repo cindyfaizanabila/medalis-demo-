@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { selisihHari, tanggalPanjang } from "@/data/daftar-lomba";
+import { hMin, selisihHari, tanggalPanjang } from "@/data/daftar-lomba";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
 import { targetAktif } from "@/lib/target";
+import { AjakanTryout } from "./AjakanTryout";
 import { TanpaTarget } from "./BelumAda";
 import { BarisTopik } from "./BarisTopik";
 import { Judul } from "./Judul";
@@ -17,8 +18,8 @@ export function RingkasanLomba() {
   const gantiBidang = (bidang: string) => k.ubah({ target: k.target.map((x) => (x.slug === l.slug ? { ...x, bidang } : x)) });
 
   return (
-    <div key={l.slug + t.bidang} className="space-y-8">
-      <Judul judul={`Ringkasan ${t.nama}`} teks={`${t.hari} hari lagi ke ${t.sebutan}, ${t.tahap.tanggal}`}>
+    <div key={l.slug + t.bidang} className="space-y-5">
+      <Judul judul={`Ringkasan ${t.nama}`}>
         {l.bidang.length > 1 && (
           <label className="text-kecil font-semibold text-primary">
             <span className="mb-1 block text-kecil font-normal text-muted">Ganti bidang</span>
@@ -29,17 +30,20 @@ export function RingkasanLomba() {
         )}
       </Judul>
 
-      <div className="grid gap-4 xl:grid-cols-[640fr_444fr]">
+      {t.materiAda && <AjakanTryout />}
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_310px]">
         <section className="kartu p-5 shadow-angkat" {...gerak({ y: 24, tunda: 60, lama: 500 })}>
           <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Kesiapan</h2><strong className="text-[34px] leading-none text-gold-text">{t.kesiapan}%</strong></div>
           {t.topik.length ? <ul className="mt-2">{t.topik.map((x) => <BarisTopik key={x.nama} {...x} />)}</ul> : <p className="mt-4 text-muted">Daftar topik untuk {t.nama} belum diisi.</p>}
           <p className="mt-3 text-kecil text-muted">Dihitung dari latihan per topik dan skor tryout terakhir.</p>
         </section>
         <section className="di-gelap flex min-h-[180px] flex-col items-start rounded-3xl bg-gradient-to-br from-dark via-primary to-biru p-6 text-on-dark" {...gerak({ y: 24, tunda: 130, lama: 500 })}>
+          <p className="mb-5 flex w-full items-center gap-3.5 rounded-2xl border border-white/20 bg-white/10 px-4 py-3"><strong className="whitespace-nowrap text-[36px] leading-none text-gold">{hMin(t.hari)}</strong><span className="leading-snug"><strong className="block first-letter:uppercase">{t.sebutan}</strong>{t.tahap.tanggal}</span></p>
           <p className="text-kecil text-on-dark-muted">Langkah berikutnya</p>
-          <h2 className="mt-2 text-lg font-bold leading-tight">{t.langkah.judul}</h2>
-          <p className="mb-6 mt-2 text-on-dark-muted">{t.langkah.info}</p>
-          <Link href={t.langkah.href} className="tombol-utama mt-auto">{t.langkah.tombol}</Link>
+          <h2 className="mt-1.5 text-xl font-bold leading-tight">{t.langkah.judul}</h2>
+          <p className="mb-5 mt-2 text-on-dark-muted">{t.langkah.info}</p>
+          <Link href={t.langkah.href} className="tombol-utama mt-auto w-full">{t.langkah.tombol}</Link>
         </section>
       </div>
 

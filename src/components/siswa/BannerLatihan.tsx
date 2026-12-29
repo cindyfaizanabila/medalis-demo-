@@ -1,40 +1,42 @@
 "use client";
 
 import Link from "next/link";
+import { hMin } from "@/data/daftar-lomba";
 import { gerak } from "@/lib/gerak";
-import { useKeadaan, useSisaWaktu } from "@/lib/keadaan";
-import { targetAktif } from "@/lib/target";
+import { LAMA_UJIAN, useKeadaan, useSisaWaktu } from "@/lib/keadaan";
+import { infoTarget } from "@/lib/target";
+import { PanelAjakan, type IsiPanel } from "./PanelAjakan";
 
-/** Panel utama dashboard: tryout yang berjalan, langkah berikutnya, atau ajakan memilih lomba. */
+/** Isi panel saat Tryout Paket 2 sedang berjalan. */
+export function useTryoutBerjalan(): IsiPanel | null {
+  const { ujian } = useKeadaan();
+  const sisa = useSisaWaktu();
+  if (!ujian || sisa === null) return null;
+  return { judul: "Tryout Paket 2 masih berjalan", label: "Waktu terpakai", persen: Math.round((1 - sisa / LAMA_UJIAN) * 100), kanan: `sisa ${Math.ceil(sisa / 60)} menit`, teks: "Timer tetap berjalan walau kamu keluar.", tombol: "Lanjutkan Tryout", href: "/ujian" };
+}
+
+/** Akun baru: jenjang, kelas, dan lombanya belum diisi. */
+const Selamat = ({ nama }: { nama: string }) => (
+  <section className="panel-malam relative overflow-hidden rounded-2xl p-6 sm:flex sm:min-h-[250px] sm:items-center sm:p-8" {...gerak({ y: 20, tunda: 60, lama: 450 })}>
+    <div className="relative z-10 sm:max-w-[58%]">
+      <h2 className="text-2xl font-bold leading-tight [overflow-wrap:anywhere] lg:text-[28px]">Selamat datang, {nama}</h2>
+      <p className="mt-2 text-lg">Yuk pilih lomba kamu di sini</p>
+      <Link href="/pilih-lomba" className="tombol-utama mt-5 !min-h-11 !px-6 !text-base">Pilih Lomba</Link>
+    </div>
+    <img src="/assets/bulan-teropong.webp" alt="" width={760} height={665} className="mx-auto mt-4 w-[230px] sm:absolute sm:right-4 sm:top-1/2 sm:mt-0 sm:w-[260px] sm:-translate-y-1/2 lg:right-12" />
+  </section>
+);
+
+/** Panel utama dashboard: waktu dan kesiapan menuju lomba target terdekat, atau tryout yang sedang berjalan. */
 export function BannerLatihan() {
   const k = useKeadaan();
-  const sisa = useSisaWaktu();
-  const t = targetAktif(k);
-  const menit = sisa === null ? null : Math.ceil(sisa / 60);
-  const isi = k.ujian && menit !== null
-    ? { label: "OSN Matematika", judul: "Tryout Paket 2 masih berjalan", teks: `Sisa waktu ${menit} menit. Timer tetap berjalan walau kamu keluar.`, tombol: "Lanjutkan Tryout", href: "/ujian", angka: menit, ket: "menit tersisa" }
-    : t
-      ? { label: t.nama, judul: t.langkah.judul, teks: `${t.langkah.judul.startsWith("Latih ") ? "Topik terlemahmu di tryout terakhir. " : ""}${t.langkah.info}`, tombol: t.langkah.tombol, href: t.langkah.href, angka: t.hari, ket: `hari lagi ke ${t.sebutan}` }
-      : { judul: "Pilih lomba pertamamu", teks: "Setelah memilih, materi, latihan, dan tryout tersusun sesuai lomba dan bidangnya.", tombol: "Lihat Semua Lomba", href: "/jelajah" };
-
+  const berjalan = useTryoutBerjalan();
+  const t = k.target.map((x) => infoTarget(x, k)).sort((a, b) => a.hari - b.hari)[0];
+  if (!t || !k.kelas.jenjang) return berjalan ? <PanelAjakan kecil isi={berjalan} /> : <Selamat nama={k.nama} />;
   return (
-    <section className="di-gelap relative flex flex-col gap-6 rounded-3xl bg-gradient-to-br from-dark via-primary to-biru p-6 text-on-dark md:min-h-[186px] md:flex-row md:items-center md:px-8 md:py-6" {...gerak({ y: 24, tunda: 60, lama: 500 })}>
-      <div className="flex-1">
-        {isi.label && <span className="rounded-full bg-kuning px-3 py-1 text-kecil font-semibold text-ink">{isi.label}</span>}
-        <h2 className="mt-3 text-xl font-bold leading-tight lg:text-[22px]">{isi.judul}</h2>
-        <p className="mt-2 max-w-[520px] text-on-dark-muted">{isi.teks}</p>
-        <Link href={isi.href} className="tombol-utama mt-4">{isi.tombol}</Link>
-      </div>
-      {isi.angka !== undefined && (
-        <p className="md:w-[150px]" {...gerak({ s: 0.6, tunda: 250, pegas: true })}>
-          <span className="block text-5xl font-bold leading-none text-gold xl:text-6xl">{isi.angka}</span>
-          <span className="text-kecil text-on-dark-muted">{isi.ket}</span>
-        </p>
-      )}
-      <div aria-hidden className="hidden w-[156px] self-stretch xl:block" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden [clip-path:inset(-60px_0_0_0)] xl:block">
-        <img src="/assets/dashboard-siswa.png" alt="" className="absolute bottom-0 right-8 w-[156px]" {...gerak({ y: 320, o: 1, tunda: 150, lama: 900 })} />
-      </div>
-    </section>
+    <PanelAjakan kecil
+      isi={berjalan ?? { judul: `Siap menuju ${t.nama}?`, label: "Persiapanmu sampai hari ini", persen: t.kesiapan, angka: `${t.kesiapan}%`, tombol: "Lanjut", href: t.langkah.href }}
+      kotak={[{ besar: hMin(t.hari) }]}
+      onKlik={() => k.ubah({ aktif: t.lomba.slug })} />
   );
 }

@@ -4,8 +4,8 @@ import { TombolKilau } from "@/components/ui/TombolKilau";
 import { gerak } from "@/lib/gerak";
 
 const pintasan = [
-  ["pintas-materi", "Materi Sesuai Silabus Terkini"],
-  ["pintas-tryout", "Tryout Format Lomba"],
+  ["pintas-materi", "Materi Lengkap"],
+  ["pintas-tryout", "Tryout Terbaru"],
   ["pintas-laporan", "Laporan Belajar"],
   ["pintas-ai", "Belajar dengan AI"],
 ];
@@ -38,11 +38,11 @@ export function Hero() {
           </div>
         </div>
       </section>
-      <ul className="relative z-10 mx-auto mt-4 grid max-w-[1000px] grid-cols-2 gap-4 px-4 lg:-mt-16 lg:grid-cols-4 lg:px-0">
+      <ul className="relative z-10 mx-auto mt-4 grid max-w-[1000px] grid-cols-2 gap-4 px-4 lg:-mt-8 lg:grid-cols-4 lg:px-0">
         {pintasan.map(([ikon, nama], i) => (
-          <li key={ikon} className="flex min-h-32 flex-col items-center justify-center gap-2.5 rounded-[18px] bg-surface p-3.5 text-center text-kecil font-bold shadow-angkat"
+          <li key={ikon} className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-[18px] bg-surface px-3 py-5 text-center text-base font-bold leading-snug shadow-angkat sm:text-lg sm:leading-snug"
             {...gerak({ y: 90, tunda: 720 + i * 95, lama: 900, pegas: true })}>
-            <img src={`/assets/${ikon}.svg`} alt="" width={64} height={64} {...gerak({ s: 0.1, r: -25, tunda: 980 + i * 95, lama: 900, pegas: true })} />{nama}
+            <img src={`/assets/${ikon}.svg`} alt="" width={72} height={72} {...gerak({ s: 0.1, r: -25, tunda: 980 + i * 95, lama: 900, pegas: true })} />{nama}
           </li>
         ))}
       </ul>

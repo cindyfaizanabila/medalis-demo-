@@ -5,9 +5,9 @@ export default function LayoutSiswa({ children }: { children: React.ReactNode })
   return (
     <>
       <Sidebar />
-      <main className="ringkas lg:ml-[232px]">
+      <main className="ringkas lg:ml-[--sisi] lg:transition-[margin] lg:duration-200">
         <NavbarLomba />
-        <div className="px-4 pb-14 pt-6 lg:px-8 lg:pt-7"><div className="mx-auto max-w-[1028px] space-y-7">{children}</div></div>
+        <div className="px-4 pb-10 pt-5 lg:px-6"><div className="mx-auto max-w-[1160px] space-y-5">{children}</div></div>
       </main>
     </>
   );

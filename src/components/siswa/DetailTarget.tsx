@@ -11,7 +11,7 @@ import { TahapanLomba } from "@/components/lomba/TahapanLomba";
 import { PilPilihan } from "@/components/ui/PilPilihan";
 import { Remah } from "@/components/ui/Remah";
 import { Segera } from "@/components/ui/Segera";
-import { cariLomba, namaTarget, selisihHari, teksKelas } from "@/data/daftar-lomba";
+import { cariLomba, hMin, namaTarget, selisihHari, teksKelas } from "@/data/daftar-lomba";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
 import { BATAS_TARGET } from "./LombaTarget";
@@ -35,7 +35,7 @@ export function DetailTarget({ slug }: { slug: string }) {
           <header className={`relative overflow-hidden rounded-3xl p-6 ${l.warna}`} {...gerak({ y: 24, lama: 500 })}>
             <span aria-hidden className="absolute -right-8 -top-16 size-56 rounded-full [background:rgba(255,255,255,.25)]" />
             <LogoLomba lomba={l} className="relative size-11 rounded-xl" tanpaLogo="bg-surface" />
-            <h1 className="relative mt-4 text-xl font-bold leading-tight lg:text-[22px]">{l.nama}</h1>
+            <h1 className="relative mt-4 text-2xl font-bold leading-tight lg:text-[28px]">{l.nama}</h1>
             <p className="relative mt-2">{l.penyelenggara}, untuk {teksKelas(l, " sampai ")}</p>
           </header>
           {l.bidang.length > 1 && (
@@ -51,8 +51,8 @@ export function DetailTarget({ slug }: { slug: string }) {
         <aside className="kartu flex flex-col gap-3 p-5 shadow-angkat xl:sticky xl:top-10" {...gerak({ x: 40, tunda: 120, lama: 500 })}>
           {l.tenggat ? (
             <div>
-              <p className="text-kecil text-muted">Pendaftaran ditutup dalam</p>
-              <p className="my-1 text-[26px] font-bold leading-tight text-gold-text">{selisihHari(l.tenggat.mulai)} hari</p>
+              <p className="text-kecil text-muted">Pendaftaran ditutup</p>
+              <p className="my-1 text-[34px] font-bold leading-tight text-gold-text">{hMin(selisihHari(l.tenggat.mulai))}</p>
               <p className="text-kecil text-muted">{l.tenggat.tanggal}, {l.tenggat.cara}</p>
             </div>
           ) : <p className="font-semibold">{l.status}</p>}

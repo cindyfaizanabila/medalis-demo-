@@ -11,10 +11,8 @@ export function Testimoni() {
       {...(salinan ? {} : gerak({ y: 64, tunda: 150 + Math.min(i, 3) * 130, lama: 800 }))}>
       <span aria-hidden className="text-[42px] font-bold leading-8 text-primary">“</span>
       <blockquote className="mt-4 flex-1 text-sm leading-[23px]">{t.isi}</blockquote>
-      <div className="mt-4 flex gap-2.5 border-t border-line pt-4">
-        {t.foto
-          ? <img src={`/assets/${t.foto}.png`} alt="" width={50} height={50} className="size-12 rounded-full" />
-          : <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-navy-soft text-kecil font-bold text-primary">{t.inisial}</span>}
+      <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+        <img src={`/assets/${t.foto}.webp`} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
         <div className="text-kecil">
           <p className="font-bold">{t.nama}</p>
           <p className="text-muted">{t.info}</p>

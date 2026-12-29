@@ -7,8 +7,9 @@ import type { Lomba } from "@/data/daftar-lomba";
 const bulanNama = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 const hari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 
-export function KalenderLomba({ lomba, judul }: { lomba: Lomba[]; judul: string }) {
-  const [bulan, setBulan] = useState(3); // April 2027, seperti di desain
+/** `mulai`: bulan yang pertama tampil, 0 sampai 11. Awalnya April, seperti di desain. */
+export function KalenderLomba({ lomba, judul, mulai = 3 }: { lomba: Pick<Lomba, "kode" | "tahapan">[]; judul: string; mulai?: number }) {
+  const [bulan, setBulan] = useState(mulai);
   const awalan = `2027-${String(bulan + 1).padStart(2, "0")}-`;
   const acara = lomba
     .flatMap((l) => l.tahapan.map((t) => ({ tgl: t.mulai, nama: t.label ?? `${l.kode} ${t.nama}` })))
@@ -24,10 +25,7 @@ export function KalenderLomba({ lomba, judul }: { lomba: Lomba[]; judul: string 
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="judul-bagian">{judul}</h2>
-          <p className="mt-1.5 text-sm text-muted">Tanggal pelaksanaan tiap lomba. Lomba tampil di kotak tanggal berlangsungnya.</p>
-        </div>
+        <h2 className="judul-bagian">{judul}</h2>
         <div className="flex items-center gap-3">
           <button type="button" aria-label="Bulan sebelumnya" disabled={bulan === 0} onClick={() => setBulan(bulan - 1)} className={`${bentuk} bg-surface text-primary`}><ChevronLeft aria-hidden size={18} /></button>
           <p aria-live="polite" className="w-[130px] text-center text-base font-semibold">{bulanNama[bulan]} 2027</p>

@@ -5,7 +5,7 @@ import { gerak } from "@/lib/gerak";
 
 // Tautan kosong: halamannya tidak ada di desain.
 const kolom: [string, [string, string?][]][] = [
-  ["Belajar", [["Modul Belajar", "/materi"], ["Daftar Lomba", "/lomba"], ["Tryout", "/tryout"], ["Tutor Olimpix"]]],
+  ["Belajar", [["Modul Belajar", "/materi"], ["Daftar Lomba", "/lomba"], ["Tryout", "/tryout"], ["Tutor Olimpix", "/tutor-olimpix"]]],
   ["Medalis", [["Berita", "/berita"], ["Testimoni", "/testimoni"], ["Paket Belajar", "/paket"]]],
   ["Bantuan", [["Hubungi Kami"], ["Kebijakan Privasi"]]],
 ];

@@ -77,7 +77,7 @@ export const daftarLomba: Lomba[] = [
   {
     // Halaman detail KSM dan OMK tidak digambar. Hanya data dari kartunya yang dipakai.
     slug: "ksm", kode: "KSM", inisial: "KSM", nama: "Kompetisi Sains Madrasah (KSM)", judul: "KSM", edisi: "KSM",
-    tingkat: "Nasional", penyelenggara: "Kementerian Agama", warna: "bg-langit", foto: "lomba-ksm",
+    tingkat: "Nasional", penyelenggara: "Kementerian Agama", warna: "bg-langit", foto: "lomba-ksm", logo: "logo-ksm",
     kelas: [7, 8], bidang: ["Matematika", "IPA", "IPS"], status: "Tahap berikutnya 6 Apr 2027",
     isi: "9 tryout, 60 latihan topik",
     deskripsi: "KSM adalah kompetisi sains yang diadakan Kementerian Agama. Rincian tahapan dan topiknya belum diisi.",
@@ -87,7 +87,7 @@ export const daftarLomba: Lomba[] = [
   },
   {
     slug: "omk", kode: "OMK", inisial: "OMK", nama: "Olimpiade Matematika Kota Malang", judul: "OMK Malang", edisi: "OMK Malang 2027",
-    tingkat: "Kota", penyelenggara: "Dinas Pendidikan Kota Malang", warna: "bg-teal", foto: "lomba-omk",
+    tingkat: "Kota", penyelenggara: "Dinas Pendidikan Kota Malang", warna: "bg-teal", foto: "lomba-omk", logo: "logo-omk",
     kelas: [7, 8], bidang: ["Matematika"], status: "Edisi 2027 selesai", selesai: true,
     deskripsi: "Olimpiade matematika tingkat kota yang diadakan Dinas Pendidikan Kota Malang. Edisi 2027 sudah selesai.",
     caraDaftar: "Belum diisi",
@@ -101,6 +101,9 @@ export const cariLomba = (slug: string) => daftarLomba.find((l) => l.slug === sl
 /** Hari ini di dunia contoh: Sabtu, 6 Februari 2027. */
 export const HARI_INI = "2027-02-06";
 export const selisihHari = (iso: string) => Math.round((Date.parse(iso) - Date.parse(HARI_INI)) / 86400000);
+
+/** Hitung mundur: "H-42", atau "Hari ini". */
+export const hMin = (hari: number) => (hari > 0 ? `H-${hari}` : "Hari ini");
 
 export const teksKelas = (l: Lomba, sambung = "–") => `kelas ${l.kelas[0]}${sambung}${l.kelas[1]}`;
 /** "Pendaftaran ... 22–23 Apr 2027" menjadi "22 sampai 23 Apr 2027". */
@@ -118,12 +121,14 @@ export const kelasPer: Record<string, string[]> = {
   SMA: ["Kelas 10", "Kelas 11", "Kelas 12"],
 };
 /** Kelas siswa, contoh "SMP kelas 8" atau "TK A". */
-export const teksSiswa = (s: Saring) => (s.jenjang === "TK" ? s.kelas : `${s.jenjang} ${s.kelas.toLowerCase()}`);
+export const teksSiswa = (s: Saring) => (!s.jenjang ? "semua kelas" : s.jenjang === "TK" ? s.kelas : `${s.jenjang} ${s.kelas.toLowerCase()}`);
+/** Akun baru belum mengisi jenjang dan kelas. */
+export const TANPA_KELAS: Saring = { jenjang: "", kelas: "" };
 export const saringLomba = (s: Saring, cari = "") => {
   const kata = cari.trim().toLowerCase();
   const kelas = Number(s.kelas.replace(/\D/g, ""));
   return daftarLomba.filter((l) =>
-    s.jenjang === "SMP" && (!kelas || (kelas >= l.kelas[0] && kelas <= l.kelas[1])) &&
+    (!s.jenjang || s.jenjang === "SMP") && (!kelas || (kelas >= l.kelas[0] && kelas <= l.kelas[1])) &&
     (!kata || `${l.nama} ${l.kode} ${l.penyelenggara}`.toLowerCase().includes(kata)));
 };
 export const teksSaring = (s: Saring) => (s.kelas === "Semua kelas" || s.jenjang === "TK" ? s.jenjang : `${s.jenjang} ${s.kelas.toLowerCase()}`);

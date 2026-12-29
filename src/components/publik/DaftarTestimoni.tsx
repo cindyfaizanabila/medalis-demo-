@@ -17,7 +17,7 @@ export function DaftarTestimoni() {
           <li key={saring + t.nama} className="grid" {...gerak({ y: 64, tunda: 100 + (i % 3) * 110, lama: 800 })}>
             <article className="kartu naik flex flex-col p-6 shadow-angkat">
               <div className="flex items-center gap-3">
-                <span aria-hidden className="grid size-11 place-items-center rounded-full bg-navy-soft text-sm font-bold text-primary">{t.nama[0]}</span>
+                <img src={`/assets/${t.foto}.webp`} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
                 <div><h3 className="font-semibold">{t.nama}</h3><p className="text-kecil text-muted">{t.info}</p><Bintang /></div>
               </div>
               <blockquote className="mt-4 flex-1">{t.isi}</blockquote>

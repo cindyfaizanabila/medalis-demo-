@@ -21,7 +21,7 @@ export function JelajahLomba() {
   const lomba = saringLomba(kelas, cari);
   return (
     <>
-      <Judul judul={`Lomba untuk ${teksSiswa(kelas)}`} teks="Buka satu lomba untuk memilih bidang dan menambahkannya ke target."><PilihKelas /></Judul>
+      <Judul judul={`Lomba untuk ${teksSiswa(kelas)}`}><PilihKelas /></Judul>
       {!saringLomba(kelas).length ? <KelasKosong kelas={kelas} polos /> : <>
       <div className="!mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
         <KotakCari nilai={cari} onUbah={setCari} />

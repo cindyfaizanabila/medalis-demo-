@@ -37,7 +37,7 @@ export function infoTarget(t: Target, k: Keadaan): InfoTarget {
 }
 
 /** Halaman yang isinya milik satu lomba (memakai NavbarLomba). */
-export const halamanLomba = (lokasi: string) => /^\/(ringkasan|materi|tryout|past-papers|info-jadwal|hasil)(\/|$)/.test(lokasi);
+export const halamanLomba = (lokasi: string) => /^\/(ringkasan|materi|tryout|past-papers|tutor|info-jadwal|hasil)(\/|$)/.test(lokasi);
 
 export const targetAktif = (k: Keadaan): InfoTarget | null => {
   const t = k.target.find((x) => x.slug === k.aktif) ?? k.target[0];

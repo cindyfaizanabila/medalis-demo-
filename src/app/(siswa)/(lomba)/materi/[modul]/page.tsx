@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Remah } from "@/components/ui/Remah";
 import { Segera } from "@/components/ui/Segera";
+import { LanjutModul } from "@/components/siswa/LanjutModul";
+import { ModulTopik } from "@/components/siswa/ModulTopik";
 import { semuaModul } from "@/data/materi";
 import { gerak } from "@/lib/gerak";
 
@@ -23,7 +25,7 @@ export default async function Modul({ params }: Props) {
     <>
       <div {...gerak({ y: 20, lama: 450 })}>
         <Remah jalur={[["OSN Matematika", "/ringkasan"], ["Materi", "/materi"], [m.topik.nama]]} />
-        <h1 className="mt-2 text-xl font-bold leading-tight lg:text-[22px]">{m.judul}</h1>
+        <h1 className="mt-2 text-xl font-bold leading-tight">{m.judul}</h1>
         <p className="mt-1.5 text-kecil text-muted">Modul {m.nomor} dari {m.topik.total}</p>
       </div>
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_300px]">
@@ -44,19 +46,21 @@ export default async function Modul({ params }: Props) {
           <div className="relative mt-10 flex flex-wrap items-center justify-between gap-3">
             {lalu ? <Link href={`/materi/${lalu.slug}`} className="tombol-sekunder">Sebelumnya</Link> : <button type="button" disabled className="tombol-sekunder">Sebelumnya</button>}
             <p className="order-first w-full text-center text-kecil text-muted empty:hidden sm:order-none sm:w-auto">{berisi ? "Halaman 3 dari 18" : ""}</p>
-            {lanjut ? <Link href={`/materi/${lanjut.slug}`} className="tombol-sekunder">Berikutnya</Link> : <button type="button" disabled className="tombol-sekunder">Berikutnya</button>}
+            <LanjutModul slug={m.slug} lanjut={lanjut?.slug} />
           </div>
         </article>
-        <aside className="space-y-4" {...gerak({ x: 30, tunda: 130, lama: 500 })}>
+        <aside className="space-y-4 xl:sticky xl:top-[72px]" {...gerak({ x: 30, tunda: 130, lama: 500 })}>
           <section className="kartu p-5 shadow-angkat">
             <h2 className="mb-3 text-base font-semibold">Modul di topik ini</h2>
-            <ul>{urut.map((x, i) => <li key={x.slug}><Link href={`/materi/${x.slug}`} aria-current={x.slug === m.slug ? "page" : undefined} className={`flex min-h-10 items-center rounded-xl px-3 text-kecil ${x.slug === m.slug ? "bg-navy-soft font-semibold text-primary" : "hover:bg-bg"}`}>{i + 1}. {x.judul}</Link></li>)}</ul>
+            <ModulTopik topik={m.topik.slug} aktif={m.slug} />
           </section>
           <section className="kartu p-5 shadow-angkat">
             <h2 className="text-base font-semibold">Sudah paham?</h2>
             <p className="mt-2 text-kecil text-muted">Cek dengan 10 soal. Nilai dan pembahasan langsung keluar.</p>
-            <Link href="/latihan/kombinatorika" className="tombol-utama mt-4 w-full">Latihan Topik Ini</Link>
-            <Segera className="mt-2 min-h-11 w-full text-kecil font-semibold text-primary hover:underline">Tanya Tutor Olimpix</Segera>
+            {m.topik.latihanAda
+              ? <Link href={`/latihan/${m.topik.slug}`} className="tombol-utama mt-4 w-full">Latihan Topik Ini</Link>
+              : <Segera pesan="Soal latihan topik ini belum diisi." className="tombol-utama mt-4 w-full">Latihan Topik Ini</Segera>}
+            <Link href={`/tutor?tanya=${encodeURIComponent(`Bantu aku memahami ${m.judul}`)}`} className="mt-2 flex min-h-11 w-full items-center justify-center text-kecil font-semibold text-primary hover:underline">Tanya Tutor Olimpix</Link>
           </section>
         </aside>
       </div>

@@ -4,14 +4,13 @@ import { LogoLomba } from "@/components/ui/LogoLomba";
 import { Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { Segera } from "@/components/ui/Segera";
+import { hMin } from "@/data/daftar-lomba";
+import { hariBelajar, mingguIni } from "@/data/siswa";
 import { jawabanPaket1, nilai } from "@/data/ujian";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
 import { infoTarget } from "@/lib/target";
 import { Judul } from "./Judul";
-
-const belajar = ["Sen", "Rab", "Kam", "Sab"];
 
 export function RingkasanHasil() {
   const k = useKeadaan();
@@ -25,7 +24,7 @@ export function RingkasanHasil() {
 
   return (
     <>
-      <Judul judul="Ringkasan Hasil" teks="Diperbarui setiap kali kamu latihan atau tryout."><Segera pesan="Laporan orang tua belum dibuat." className="tombol-sekunder">Bagikan ke Orang Tua</Segera></Judul>
+      <Judul judul="Ringkasan Hasil" />
       {k.target.length > 0 && (
         <ul className="!mt-6 grid gap-4 md:grid-cols-2">
           {k.target.map((t, i) => {
@@ -33,7 +32,7 @@ export function RingkasanHasil() {
             return (
               <li key={t.slug} className="kartu flex items-center gap-4 p-5 shadow-angkat" {...gerak({ y: 20, tunda: 60 + i * 60, lama: 450 })}>
                 <LogoLomba lomba={x.lomba} className="size-11 rounded-xl" tanpaLogo={x.lomba.warna} />
-                <div className="flex-1"><p className="mb-2 flex justify-between gap-2"><strong className="font-semibold">{x.nama}</strong><span className="text-kecil text-gold-text">{x.hari} hari lagi</span></p><ProgressBar persen={x.kesiapan} label={`Kesiapan ${x.nama}`} /><p className="mt-1.5 text-right text-kecil font-semibold">{x.kesiapan}% siap</p></div>
+                <div className="flex-1"><p className="mb-2 flex justify-between gap-2"><strong className="font-semibold">{x.nama}</strong><span className="font-bold text-gold-text">{hMin(x.hari)}</span></p><ProgressBar persen={x.kesiapan} label={`Kesiapan ${x.nama}`} /><p className="mt-1.5 text-right text-kecil font-semibold">{x.kesiapan}% siap</p></div>
               </li>
             );
           })}
@@ -63,10 +62,9 @@ export function RingkasanHasil() {
           </div>
         </section>
         <section className="kartu p-5 shadow-angkat" {...gerak({ y: 24, tunda: 190, lama: 500 })}>
-          <h2 className="text-lg font-semibold">Minggu ini</h2><p className="mt-3 font-semibold">4 dari 7 hari belajar</p>
+          <h2 className="text-lg font-semibold">Minggu ini</h2><p className="mt-3 font-semibold">{hariBelajar} dari 7 hari belajar</p>
           <ul className="mt-4 flex justify-between gap-1">
-            {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((h, i) => {
-              const ya = belajar.includes(h);
+            {mingguIni.map(([h, ya], i) => {
               return <li key={h} className="text-center text-kecil text-muted"><span className={`mb-1.5 grid size-8 place-items-center rounded-full ${ya ? "bg-primary text-on-dark" : "border border-line"}`} {...(ya ? gerak({ s: 0.3, tunda: 350 + i * 70, pegas: true }) : {})}>{ya && <Check aria-label="Belajar" size={15} />}</span>{h}</li>;
             })}
           </ul>

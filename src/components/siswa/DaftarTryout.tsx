@@ -1,11 +1,13 @@
 "use client";
 
-import { Bot, Clock, Lock, LogOut, TriangleAlert } from "lucide-react";
+import { Bot, ClipboardCheck, ClipboardList, Clock, Lock, LogOut, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { BlokIkon } from "@/components/ui/BlokIkon";
 import { Dialog } from "@/components/ui/Dialog";
 import { Segera } from "@/components/ui/Segera";
+import { gayaTahap } from "@/data/tahap";
 import { jawabanPaket1, nilai } from "@/data/ujian";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
@@ -33,32 +35,38 @@ export function DaftarTryout() {
     : k.hasil ? { ket: `Selesai hari ini, skor ${nilai(k.hasil.jawaban).skor}`, aksi: <><button type="button" onClick={() => setBuka(true)} className="min-h-11 px-3 text-kecil font-semibold text-primary hover:underline">Ulangi</button><Link href="/hasil/2" className="tombol-sekunder">Lihat Hasil</Link></> }
       : { ket: "Belum dikerjakan", aksi: <button type="button" onClick={() => setBuka(true)} className="tombol-utama">Mulai Tryout</button> };
   const belum = <Segera pesan="Soal paket ini belum diisi." className="tombol-sekunder">Mulai Tryout</Segera>;
-  const kunci = <Link href="/paket" className="flex min-h-11 items-center gap-2 text-kecil font-semibold text-primary underline"><Lock aria-hidden size={16} />Buka dengan Premium</Link>;
+  const kunci = <Link href="/paket" className="flex min-h-11 items-center gap-2 text-kecil font-semibold text-primary underline">Buka dengan Premium</Link>;
   const tahap = [
-    { nama: "Kabupaten/Kota", format: "20 soal, 120 menit", isi: [
-      { nama: "Paket 1", ket: `Selesai 3 hari lalu, skor ${nilai(jawabanPaket1).skor}`, aksi: <Link href="/hasil/1" className="tombol-sekunder">Lihat Hasil</Link> },
-      { nama: "Paket 2", ...paket2 }, { nama: "Paket 3", ket: "Belum dikerjakan", aksi: belum }, { nama: "Paket 4", ket: "Belum dikerjakan", aksi: belum },
+    { nama: "Kabupaten/Kota", isi: [
+      { nama: "Paket 1", ikon: ClipboardCheck, ket: `Selesai 3 hari lalu, skor ${nilai(jawabanPaket1).skor}`, aksi: <Link href="/hasil/1" className="tombol-sekunder">Lihat Hasil</Link> },
+      { nama: "Paket 2", ikon: k.hasil && !k.ujian ? ClipboardCheck : ClipboardList, ...paket2 }, { nama: "Paket 3", ikon: ClipboardList, ket: "Belum dikerjakan", aksi: belum }, { nama: "Paket 4", ikon: ClipboardList, ket: "Belum dikerjakan", aksi: belum },
     ] },
-    { nama: "Provinsi", format: "25 soal, 150 menit", isi: [{ nama: "3 paket simulasi", ket: "", aksi: kunci }] },
-    { nama: "Nasional", format: "10 soal uraian, dua hari", isi: [{ nama: "1 paket simulasi", ket: "", aksi: kunci }] },
+    { nama: "Provinsi", isi: [1, 2, 3].map((n) => ({ nama: `Paket ${n}`, ikon: Lock, ket: "Terkunci", aksi: kunci })) },
+    { nama: "Nasional", isi: [{ nama: "Paket 1", ikon: Lock, ket: "Terkunci", aksi: kunci }] },
   ];
 
   return (
     <>
-      <Judul judul={`Tryout ${t.nama}`} teks="8 paket. Format dan waktunya mengikuti tiap tahap lomba." />
-      <div className="space-y-4">
-        {tahap.map((x, i) => (
-          <section key={x.nama} className="kartu p-5 shadow-angkat" {...gerak({ y: 20, tunda: 60 + i * 80, lama: 450 })}>
-            <h2 className="text-lg font-semibold">{x.nama}</h2><p className="mt-1 text-kecil text-muted">{x.format}</p>
-            <ul className="mt-2 divide-y divide-line">
-              {x.isi.map((p) => (
-                <li key={p.nama} className="flex min-h-[64px] flex-wrap items-center gap-x-3 py-2.5">
-                  <div className="flex-1"><h3 className="font-semibold">{p.nama}</h3>{p.ket && <p className="mt-0.5 text-kecil text-muted">{p.ket}</p>}</div>{p.aksi}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <Judul judul={`Tryout ${t.nama}`} />
+      <div className="space-y-8">
+        {tahap.map((x, i) => {
+          const { ikon: Ikon, warna } = gayaTahap[x.nama];
+          return (
+            <section key={x.nama} {...gerak({ y: 20, tunda: 60 + i * 80, lama: 450 })}>
+              <div className="mb-3.5 flex flex-wrap items-center gap-x-3"><Ikon aria-hidden size={26} style={{ color: warna }} /><h2 className="text-xl font-bold lg:text-2xl">{x.nama}</h2></div>
+              <ul className="space-y-3">
+                {x.isi.map((p) => (
+                  <li key={p.nama} className="kartu group/kartu flex items-stretch overflow-hidden shadow-angkat">
+                    <BlokIkon ikon={p.ikon} warna={warna} />
+                    <div className="flex min-h-[84px] flex-1 flex-wrap items-center gap-x-3 gap-y-1 py-3 pl-3 pr-4 sm:pr-5">
+                      <div className="min-w-[130px] flex-1"><h3 className="text-lg font-semibold">{p.nama}</h3>{p.ket && <p className="mt-0.5 text-kecil text-muted">{p.ket}</p>}</div>{p.aksi}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
       <Dialog buka={buka} onTutup={() => setBuka(false)} judulId="judul-mulai">
         <div className="p-6">

@@ -10,7 +10,7 @@ export function PaketPopuler() {
   const deret = (salinan = false) => paketLomba.map((p, i) => (
     <li key={p.nama} aria-hidden={salinan || undefined} className="w-[250px] shrink-0 snap-start lg:w-[calc((100%-48px)/4)]"
       {...(salinan ? {} : gerak({ y: 70, s: 0.62, tunda: 120 + Math.min(i, 4) * 115, lama: 1000, pegas: true }))}>
-      <KartuPaket paket={p} tombol="utama" href={p.href ?? "/lomba"} />
+      <KartuPaket paket={p} href={p.href ?? "/lomba"} />
     </li>
   ));
   return (

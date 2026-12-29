@@ -21,7 +21,7 @@ export function Berita() {
               <h3 className="absolute -bottom-6 left-4 right-0 rounded-xl border border-line bg-surface px-3.5 py-3 text-sm font-bold text-primary shadow-angkat">{b.judul}</h3>
             </div>
             <div className={`mt-4 flex flex-1 flex-col items-start gap-2 rounded-xl px-4 pb-4 pt-8 ${b.warna}`}>
-              <p className={`line-clamp-3 text-kecil ${b.teks}`}>{b.ringkas}</p>
+              <p className={`line-clamp-3 text-sm ${b.teks}`}>{b.ringkas}</p>
               <TombolLebar href={`/berita/${b.slug}`} label={`Baca Berita: ${b.judul}`} className={`kecil mt-auto ${b.tombol}`}>Baca Berita</TombolLebar>
             </div>
           </li>

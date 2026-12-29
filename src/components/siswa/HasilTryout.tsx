@@ -37,11 +37,11 @@ export function HasilTryout({ paket }: { paket: "1" | "2" }) {
       </div>
       <section className="relative !mt-6 flex flex-wrap items-center gap-x-24 gap-y-6 overflow-hidden rounded-3xl bg-gradient-to-br from-dark via-primary to-biru p-6 text-on-dark md:min-h-[160px] md:px-8" {...gerak({ y: 24, tunda: 60, lama: 500 })}>
         <div {...gerak({ y: 16, tunda: 200 })}>
-          <p className="flex items-baseline gap-3"><strong className="text-5xl leading-none text-gold md:text-6xl">{n.skor}</strong><span className="text-lg text-on-dark-muted">dari 100</span></p>
+          <p className="flex items-baseline gap-3"><strong className="text-5xl leading-none text-gold">{n.skor}</strong><span className="text-lg text-on-dark-muted">dari 100</span></p>
           {paket === "2" && <p className="mt-2 font-semibold">{naik ? `Naik ${selisih} dari Paket 1` : selisih < 0 ? `Turun ${-selisih} dari Paket 1` : "Sama dengan Paket 1"}</p>}
         </div>
         <dl className="flex gap-10">
-          {[[n.benar, "Benar"], [n.salah, "Salah"], [n.kosong, "Kosong"]].map(([a, b], i) => <div key={b} className="flex flex-col-reverse" {...gerak({ y: 16, tunda: 280 + i * 80 })}><dt className="text-kecil text-on-dark-muted">{b}</dt><dd className="text-[22px] font-bold">{a}</dd></div>)}
+          {[[n.benar, "Benar"], [n.salah, "Salah"], [n.kosong, "Kosong"]].map(([a, b], i) => <div key={b} className="flex flex-col-reverse" {...gerak({ y: 16, tunda: 280 + i * 80 })}><dt className="text-kecil text-on-dark-muted">{b}</dt><dd className="text-xl font-bold">{a}</dd></div>)}
         </dl>
         {naik && <img src="/assets/medali-selesai.svg" alt="" width={104} className="absolute right-10 hidden xl:block" {...gerak({ s: 0.2, r: -30, tunda: 450, lama: 1000, pegas: true })} />}
       </section>

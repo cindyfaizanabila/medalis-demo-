@@ -3,7 +3,7 @@
 import { ExternalLink } from "lucide-react";
 import { TeksMedalis } from "@/components/ui/Medalis";
 import { Segera } from "@/components/ui/Segera";
-import { selisihHari, tanggalPanjang } from "@/data/daftar-lomba";
+import { hMin, selisihHari, tanggalPanjang } from "@/data/daftar-lomba";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
 import { targetAktif } from "@/lib/target";
@@ -29,7 +29,7 @@ export function InfoJadwal() {
               {i < dekat.length - 1 && <span aria-hidden className="absolute left-[7px] top-5 h-[calc(100%-12px)] w-0.5 bg-line" />}
               <span aria-hidden className={`mt-1 size-4 shrink-0 rounded-full ${x.aktif ? "bg-gold" : "bg-line"}`} />
               <div className="flex-1"><h2 className="flex flex-wrap items-center gap-2 text-base font-semibold">{x.nama}{x.tag && <span className="rounded-full bg-navy-soft px-2.5 py-0.5 text-kecil font-medium text-primary">{x.tag}</span>}</h2><p className="mt-1 text-kecil text-muted">{x.teks}</p></div>
-              {x.hari > 0 && <p className="text-kecil font-semibold text-gold-text">{x.hari} hari lagi</p>}
+              {x.hari > 0 && <p className="text-lg font-bold text-gold-text">{hMin(x.hari)}</p>}
             </li>
           ))}
         </ol>

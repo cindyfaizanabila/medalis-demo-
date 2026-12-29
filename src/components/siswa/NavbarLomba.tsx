@@ -1,5 +1,7 @@
 "use client";
 
+import { IkonTutor } from "@/components/ui/BurungApi";
+import { Olimpix } from "@/components/ui/Olimpix";
 import { LogoLomba } from "@/components/ui/LogoLomba";
 import { BookOpen, Calendar, ClipboardList, FileText, Target } from "lucide-react";
 import Link from "next/link";
@@ -8,7 +10,7 @@ import { useEffect, useRef } from "react";
 import { useKeadaan } from "@/lib/keadaan";
 import { halamanLomba, targetAktif } from "@/lib/target";
 
-const menu = [["Ringkasan", Target, "/ringkasan"], ["Materi", BookOpen, "/materi"], ["Tryout", ClipboardList, "/tryout"], ["Past Papers", FileText, "/past-papers"], ["Info dan Jadwal", Calendar, "/info-jadwal"]] as const;
+const menu = [["Ringkasan", Target, "/ringkasan"], ["Materi", BookOpen, "/materi"], ["Tryout", ClipboardList, "/tryout"], ["Past Papers", FileText, "/past-papers"], ["Info dan Jadwal", Calendar, "/info-jadwal"], ["Tutor Olimpix", null, "/tutor"]] as const;
 
 /** Rincian satu lomba. Lombanya sendiri dipilih di sidebar. */
 export function NavbarLomba() {
@@ -33,17 +35,17 @@ export function NavbarLomba() {
   if (!halamanLomba(lokasi) || !aktif || (milikOsn && !aktif.materiAda)) return null;
   const cocok = (href: string) => lokasi === href || lokasi.startsWith(`${href}/`) || (href === "/tryout" && lokasi.startsWith("/hasil"));
   return (
-    <nav aria-label={`Menu ${aktif.nama}`} className="sticky top-[65px] z-20 border-b border-line bg-surface lg:top-0 lg:px-8">
-      <div className="flex items-center mx-auto max-w-[1028px] gap-6 lg:h-14">
-        <p className="hidden items-center gap-2.5 text-sm font-bold xl:flex">
-          <LogoLomba lomba={aktif.lomba} className="size-8 rounded-lg" tanpaLogo={aktif.lomba.warna} />{aktif.nama}
+    <nav aria-label={`Menu ${aktif.nama}`} className="lomba-siswa sticky top-[65px] z-20 border-b border-line bg-surface lg:top-0 lg:px-6">
+      <div className="flex items-center mx-auto max-w-[1160px] gap-5 lg:h-[60px]">
+        <p className="hidden items-center gap-2.5 whitespace-nowrap text-lg font-bold xl:flex">
+          <LogoLomba lomba={aktif.lomba} className="size-9 rounded-xl" tanpaLogo={aktif.lomba.warna} />{aktif.nama}
         </p>
-        <ul ref={deret} className="tanpa-gulungan relative flex flex-1 gap-6 overflow-x-auto px-4 lg:px-0 xl:justify-end">
+        <ul ref={deret} className="tanpa-gulungan relative flex min-w-0 gap-6 overflow-x-auto px-4 lg:px-0 xl:ml-auto xl:gap-[22px]">
           {menu.map(([nama, Ikon, href]) => (
             <li key={href}>
               <Link href={href} aria-current={cocok(href) ? "page" : undefined}
-                className={`tautan-nav !flex min-h-12 items-center gap-2 whitespace-nowrap text-sm font-medium lg:min-h-9 ${cocok(href) ? "text-gold-text" : ""}`}>
-                <Ikon aria-hidden size={15} />{nama}
+                className={`tautan-nav !flex min-h-12 items-center gap-2 whitespace-nowrap text-sm font-medium ${cocok(href) ? "text-gold-text" : ""}`}>
+                {Ikon ? <Ikon aria-hidden size={17} className="xl:max-[1439px]:hidden" /> : <IkonTutor className="-my-1 size-7" />}{Ikon ? nama : <Olimpix />}
               </Link>
             </li>
           ))}

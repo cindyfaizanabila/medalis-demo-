@@ -2,7 +2,7 @@ import { Calendar } from "lucide-react";
 import Link from "next/link";
 import type { Paket } from "@/data/lomba";
 
-export function KartuPaket({ paket, tombol, href }: { paket: Paket; tombol: "utama" | "sekunder"; href: string }) {
+export function KartuPaket({ paket, href }: { paket: Paket; href: string }) {
   const { foto } = paket;
   return (
     <article className="kartu naik relative flex h-full flex-col shadow-angkat">
@@ -22,7 +22,7 @@ export function KartuPaket({ paket, tombol, href }: { paket: Paket; tombol: "uta
         <ul className="flex-1 space-y-1 text-kecil">
           {paket.lomba.map((l) => <li key={l}>• {l}</li>)}
         </ul>
-        <Link href={href} className={`w-full ${tombol === "utama" ? "tombol-utama" : "tombol-sekunder"}`}>Lihat Paket</Link>
+        <Link href={href} className={`tombol tombol-warna w-full ${paket.warna}`}>Lihat Paket</Link>
       </div>
     </article>
   );

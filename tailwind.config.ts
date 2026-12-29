@@ -3,7 +3,7 @@ import type { Config } from "tailwindcss";
 // Semua warna diambil dari variabel CSS di globals.css (DESIGN.md bagian 2).
 const warna = [
   "bg", "surface", "navy-soft", "gold-soft", "primary", "gold", "gold-text", "ink", "muted", "line",
-  "dark", "on-dark", "on-dark-muted", "danger", "kuning", "teal", "oranye", "langit", "wa", "biru",
+  "dark", "on-dark", "on-dark-muted", "danger", "kuning", "teal", "oranye", "langit", "wa", "biru", "hijau",
 ];
 
 const config: Config = {

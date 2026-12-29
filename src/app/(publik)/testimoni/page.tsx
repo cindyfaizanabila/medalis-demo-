@@ -45,7 +45,7 @@ export default function Testimoni() {
       <AjakanPaket umum />
       <section data-adegan className="mx-auto flex max-w-[944px] flex-wrap items-center justify-between gap-8 px-4 pb-24 pt-14">
         <div {...gerak({ x: -60 })}>
-          <h2 className="relative inline-block text-[28px] font-bold leading-snug lg:text-[32px]">Punya pertanyaan tentang <Medalis />?
+          <h2 className="relative inline-block text-[28px] font-bold leading-snug lg:text-[32px]">Punya pertanyaan tentang Medalis?
             <img src="/assets/garis-aksen.svg" alt="" width={32} height={25} className="absolute -top-6 right-0 sm:-right-6" {...gerak({ s: 0, r: -40, tunda: 420, pegas: true })} />
           </h2>
           <p className="mt-3 max-w-[570px] text-muted">Konsultasi langsung dengan tim <Medalis /> lewat WhatsApp. Kami bantu jawab pertanyaanmu seputar lomba dan paket belajar.</p>

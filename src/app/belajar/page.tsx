@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PetaBelajar } from "@/components/belajar/PetaBelajar";
+import { ModeAnak } from "@/components/belajar/ModeAnak";
 
-export const metadata: Metadata = { title: "Peta Belajar | Medalis" };
+export const metadata: Metadata = { title: "Peta Lomba Anak | Medalis" };
 
 export default function Halaman() {
-  return <PetaBelajar />;
+  return <ModeAnak />;
 }
