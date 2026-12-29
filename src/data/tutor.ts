@@ -1,6 +1,7 @@
 import { CalendarDays, Calculator, FlaskConical, Trophy, type LucideIcon } from "lucide-react";
 
-export type Pesan = { dari: "tutor" | "siswa"; teks: string };
+/** `gambar`: data URL JPEG. Teks kosong berarti gambarnya tidak muat disimpan. */
+export type Pesan = { dari: "tutor" | "siswa"; teks: string; gambar?: string };
 export type Obrolan = { id: number; judul: string; pesan: Pesan[] };
 
 export const KUOTA = 10; // Paket Free, sama dengan halaman Paket Belajar
@@ -19,6 +20,9 @@ export const pancinganUmum = [
   "Dari contoh itu, apa yang paling penting menurutmu? Tulis satu kalimat saja.",
   "Sekarang kembali ke pertanyaan awalmu. Apa yang berubah dari dugaanmu tadi?",
 ];
+
+/** Balasan untuk pertanyaan yang disertai gambar. */
+export const pancinganGambar = "Oke, kita bahas soal di gambarmu. Coba tulis dulu: apa saja yang diketahui, dan apa yang ditanyakan?";
 
 /** Pembuka percakapan di halaman Tutor umum. `balas` adalah balasan pertama tutor. */
 export const pembuka: { ikon: LucideIcon; warna: string; bidang: string; tanya: string; balas: string }[] = [

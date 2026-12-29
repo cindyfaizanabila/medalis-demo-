@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { BurungApi, suruhBurung } from "@/components/ui/BurungApi";
 import { Olimpix } from "@/components/ui/Olimpix";
 import { LogoLomba } from "@/components/ui/LogoLomba";
-import { KUOTA, pancinganUmum, pembuka, type Pesan } from "@/data/tutor";
+import { KUOTA, pancinganGambar, pancinganUmum, pembuka, type Pesan } from "@/data/tutor";
 import { gerak } from "@/lib/gerak";
 import { useKeadaan } from "@/lib/keadaan";
 import { infoTarget } from "@/lib/target";
@@ -22,6 +22,7 @@ export function TutorUmum() {
   const { obrolan, ubah, tanya, tambahTanya } = k;
   const [pilih, setPilih] = useState<number | null>(null);
   const [tulis, setTulis] = useState("");
+  const [gambar, setGambar] = useState("");
   const [menunggu, setMenunggu] = useState<number | null>(null);
   const burung = useRef<HTMLIFrameElement>(null);
   const ini = obrolan.find((o) => o.id === pilih);
@@ -34,7 +35,7 @@ export function TutorUmum() {
       ubah({ obrolan: obrolan.map((o) => {
         if (o.id !== menunggu) return o;
         const ke = o.pesan.filter((p) => p.dari === "siswa").length - 1;
-        const teks = (ke === 0 && pembuka.find((p) => p.tanya === o.pesan[0].teks)?.balas) || pancinganUmum[ke % pancinganUmum.length];
+        const teks = o.pesan.at(-1)?.gambar ? pancinganGambar : (ke === 0 && pembuka.find((p) => p.tanya === o.pesan[0].teks)?.balas) || pancinganUmum[ke % pancinganUmum.length];
         return { ...o, pesan: [...o.pesan, { dari: "tutor", teks }] };
       }) });
       setMenunggu(null);
@@ -46,17 +47,18 @@ export function TutorUmum() {
 
   const kirim = (isi: string) => {
     const teks = isi.trim();
-    if (!teks || mengetik || sisa <= 0) return;
-    const baru: Pesan = { dari: "siswa", teks }, id = ini?.id ?? Date.now();
+    if ((!teks && !gambar) || mengetik || sisa <= 0) return;
+    const baru: Pesan = { dari: "siswa", teks, ...(gambar && { gambar }) }, id = ini?.id ?? Date.now();
     // Percakapan yang baru dipakai naik ke atas daftar.
-    ubah({ obrolan: [{ id, judul: ini?.judul ?? teks, pesan: [...(ini?.pesan ?? []), baru] }, ...obrolan.filter((o) => o.id !== id)].slice(0, SIMPAN) });
+    ubah({ obrolan: [{ id, judul: ini?.judul ?? (teks || "Pertanyaan bergambar"), pesan: [...(ini?.pesan ?? []), baru] }, ...obrolan.filter((o) => o.id !== id)].slice(0, SIMPAN) });
     tambahTanya();
     setPilih(id);
     setTulis("");
+    setGambar("");
     setMenunggu(id);
     suruhBurung(burung.current, "api");
   };
-  const buka = (id: number | null) => { setPilih(id); setTulis(""); };
+  const buka = (id: number | null) => { setPilih(id); setTulis(""); setGambar(""); };
   const hapus = (id: number) => { ubah({ obrolan: obrolan.filter((o) => o.id !== id) }); if (menunggu === id) setMenunggu(null); if (pilih === id) buka(null); };
 
   return (
@@ -69,7 +71,7 @@ export function TutorUmum() {
             <BurungApi ref={burung} className="bottom-0 right-0 h-[118px] w-[150px] sm:w-[300px]" />
           </div>
           <DaftarPesan key={ini.id} pesan={ini.pesan} mengetik={menunggu === ini.id} />
-          <div className="border-t border-line p-3 sm:p-4"><KotakTulis tulis={tulis} setTulis={setTulis} kirim={kirim} mengetik={mengetik} sisa={sisa} /></div>
+          <div className="border-t border-line p-3 sm:p-4"><KotakTulis gambar={gambar} setGambar={setGambar} tulis={tulis} setTulis={setTulis} kirim={kirim} mengetik={mengetik} sisa={sisa} /></div>
         </section>
       ) : (
         <section aria-label="Mulai bertanya" className="mx-auto flex w-full max-w-[720px] flex-col justify-center xl:min-h-[calc(100dvh-60px)]">
@@ -81,7 +83,7 @@ export function TutorUmum() {
               <span className="tag mt-2.5 !bg-white/70">Contoh</span>
             </div>
           </div>
-          <div className="mt-5" {...gerak({ y: 16, tunda: 170, lama: 450 })}><KotakTulis besar tulis={tulis} setTulis={setTulis} kirim={kirim} mengetik={mengetik} sisa={sisa} /></div>
+          <div className="mt-5" {...gerak({ y: 16, tunda: 170, lama: 450 })}><KotakTulis besar gambar={gambar} setGambar={setGambar} tulis={tulis} setTulis={setTulis} kirim={kirim} mengetik={mengetik} sisa={sisa} /></div>
           {sisa > 0 && (
             <ul aria-label="Contoh pertanyaan" className="mt-4 grid gap-3 sm:grid-cols-2">
               {pembuka.map((p, i) => (

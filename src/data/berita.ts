@@ -2,7 +2,7 @@ export const berita = [
   { slug: "kebiasaan-berpikir-kritis", kategori: "Info lomba", gambar: "berita-1", warna: "bg-primary", teks: "text-on-dark-muted", tombol: "[--isi:var(--surface)] [--tulis:var(--ink)] [--dasar:var(--on-dark)]",
     judul: "Cara Siswa SMP Membangun Kebiasaan Berpikir Kritis",
     ringkas: "Masa Sekolah Menengah Pertama (SMP) menjadi fase penting untuk melatih siswa agar tidak sekadar menghafal..." },
-  { slug: "duo-srikandi-medali-emas", kategori: "Panggung Juara", gambar: "berita-2", warna: "bg-gradient-to-b from-[#ba7e0d] to-[#a06808]", teks: "text-on-dark", tombol: "[--isi:var(--surface)] [--tulis:var(--ink)] [--dasar:var(--on-dark)]",
+  { slug: "duo-srikandi-medali-emas", kategori: "Panggung Juara", gambar: "berita-2", warna: "bg-gold", teks: "text-ink", tombol: "[--isi:var(--primary)] [--tulis:var(--on-dark)] [--dasar:var(--ink)]",
     judul: "Duo Srikandi SMP Harumkan Nama Sekolah Lewat Medali Emas Olimpiade",
     ringkas: "Dua siswi Sekolah Menengah Pertama (SMP) berhasil meraih medali emas pada ajang olimpiade pelajar" },
   { slug: "dari-ruang-kelas-ke-panggung-juara", kategori: "Prestasi Pelajar", gambar: "berita-3", warna: "bg-dark", teks: "text-on-dark-muted", tombol: "[--isi:var(--surface)] [--tulis:var(--ink)] [--dasar:var(--on-dark)]",

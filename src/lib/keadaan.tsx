@@ -74,7 +74,10 @@ export function PenyediaKeadaan({ children }: { children: React.ReactNode }) {
   }, []);
   useEffect(() => {
     if (!siap) return;
-    try { localStorage.setItem(KUNCI, JSON.stringify(k)); } catch { /* abaikan */ }
+    try { localStorage.setItem(KUNCI, JSON.stringify(k)); } catch {
+      // Penyimpanan penuh: simpan percakapannya tanpa isi gambar supaya data lain tetap aman.
+      try { localStorage.setItem(KUNCI, JSON.stringify(k, (kunci, isi) => (kunci === "gambar" ? "" : isi))); } catch { /* penyimpanan ditolak browser */ }
+    }
   }, [k, siap]);
   useEffect(() => { if (siap) document.documentElement.dataset.tema = k.gelap ? "gelap" : "terang"; }, [k.gelap, siap]);
   useEffect(() => { if (siap) document.documentElement.dataset.sidebar = k.ciut ? "ciut" : "lebar"; }, [k.ciut, siap]);

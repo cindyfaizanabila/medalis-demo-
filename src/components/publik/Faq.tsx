@@ -16,13 +16,13 @@ export function Faq({ konsultasi = false }: { konsultasi?: boolean }) {
         <div className="mt-4"><TombolWa /></div>
       </div>
       <div>
-        <h3 className="text-lg font-bold" {...gerak({ x: 60, tunda: 150 })}>Mungkin pertanyaanmu ada di sini</h3>
+        <h3 className="text-xl font-bold leading-snug text-primary sm:text-[22px]" {...gerak({ x: 60, tunda: 150 })}>Mungkin pertanyaanmu ada di sini</h3>
         {tanyaJawab.map((f, i) => (
-          <details key={f.tanya} name="faq" open={i === 0} className="group border-b border-line" {...gerak({ x: 70, tunda: 260 + i * 120 })}>
-            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
-              <span>{f.tanya}</span><ChevronDown aria-hidden size={16} className="shrink-0 transition-transform duration-200 group-open:rotate-180" />
+          <details key={f.tanya} name="faq" open={i === 0} className="kartu group mt-3 transition-[border-color,box-shadow] duration-200 first-of-type:mt-5 hover:border-primary open:border-primary open:shadow-angkat" {...gerak({ x: 70, tunda: 260 + i * 120 })}>
+            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold sm:px-5 [&::-webkit-details-marker]:hidden">
+              <span>{f.tanya}</span><span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-navy-soft text-primary transition-[rotate] duration-200 group-open:rotate-180"><ChevronDown size={16} /></span>
             </summary>
-            <p className="pb-4 text-sm text-muted">{f.jawab}</p>
+            <p className="px-4 pb-4 text-sm leading-relaxed text-muted sm:px-5">{f.jawab}</p>
           </details>
         ))}
       </div>
