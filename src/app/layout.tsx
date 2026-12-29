@@ -16,8 +16,10 @@ export const metadata: Metadata = {
   icons: { icon: "/assets/logo.svg" },
 };
 
+const dasar = process.env.NEXT_PUBLIC_DASAR ?? ""; // subfolder di GitHub Pages
+
 // Dijalankan sebelum halaman digambar, supaya mode gelap, sidebar, dan dashboard orang tua tidak berkedip dulu, dan Mode Anak tidak bisa dilewati.
-const skripAwal = `document.documentElement.classList.add("js");try{const k=JSON.parse(localStorage.getItem("${KUNCI}"))||{},d=document.documentElement.dataset;if(k.gelap)d.tema="gelap";if(k.ciut)d.sidebar="ciut";const j=k.kelas;if(j&&(j.jenjang==="TK"||j.jenjang==="SD"&&/[123]$/.test(j.kelas)))d.bunda="";if(k.modeAnak&&location.pathname!=="/belajar")location.replace("/belajar")}catch{}`;
+const skripAwal = `document.documentElement.classList.add("js");try{const k=JSON.parse(localStorage.getItem("${KUNCI}"))||{},d=document.documentElement.dataset;if(k.gelap)d.tema="gelap";if(k.ciut)d.sidebar="ciut";const j=k.kelas;if(j&&(j.jenjang==="TK"||j.jenjang==="SD"&&/[123]$/.test(j.kelas)))d.bunda="";if(k.modeAnak&&location.pathname.replace(/\\/$/,"")!=="${dasar}/belajar")location.replace("${dasar}/belajar")}catch{}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

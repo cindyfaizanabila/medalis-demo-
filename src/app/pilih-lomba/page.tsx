@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PilihLomba } from "@/components/siswa/PilihLomba";
-import { cariLomba } from "@/data/daftar-lomba";
+import { PilihLombaDariAlamat } from "@/components/siswa/PilihLombaDariAlamat";
 
 export const metadata: Metadata = { title: "Pilih Lomba | Medalis" };
 
-export default async function Halaman({ searchParams }: { searchParams: Promise<{ lomba?: string; bidang?: string }> }) {
-  const { lomba, bidang } = await searchParams;
-  const l = typeof lomba === "string" ? cariLomba(lomba) : undefined;
-  return <PilihLomba awal={l && !l.selesai ? { slug: l.slug, bidang: l.bidang.find((b) => b === bidang) ?? l.bidang[0] } : undefined} />;
+export default function Halaman() {
+  return (
+    <Suspense fallback={<PilihLomba />}>
+      <PilihLombaDariAlamat />
+    </Suspense>
+  );
 }

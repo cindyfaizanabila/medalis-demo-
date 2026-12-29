@@ -53,7 +53,7 @@ export function Latihan({ judul, kesiapan, soal }: { judul: string; kesiapan: nu
                   {tepat ? <Check aria-hidden size={18} /> : <X aria-hidden size={18} />}{tepat ? "Benar" : "Belum tepat"}
                 </p>
                 <p className="leading-relaxed">{s.catatan?.[dipilih] ?? s.bahas}</p>
-                {!tepat && <a href={`/tutor?tanya=${encodeURIComponent(s.tanya)}`} target="_blank" className="flex min-h-11 w-fit items-center text-kecil font-semibold text-primary hover:underline">Tanya Tutor Olimpix tentang soal ini<span className="sr-only"> (tab baru)</span></a>}
+                {!tepat && <Link href={`/tutor?tanya=${encodeURIComponent(s.tanya)}`} target="_blank" className="flex min-h-11 w-fit items-center text-kecil font-semibold text-primary hover:underline">Tanya Tutor Olimpix tentang soal ini<span className="sr-only"> (tab baru)</span></Link>}
               </div>
             )}
           </div>

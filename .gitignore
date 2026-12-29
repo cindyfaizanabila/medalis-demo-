@@ -1,5 +1,6 @@
 node_modules/
 .next/
+out/
 next-env.d.ts
 *.tsbuildinfo
 # file desain besar, tidak ikut di-commit

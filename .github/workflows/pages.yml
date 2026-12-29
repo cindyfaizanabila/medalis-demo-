@@ -1,0 +1,38 @@
+# Setiap push ke main, situs dibangun dan dikirim ke GitHub Pages.
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.kirim.outputs.page_url }}
+    env:
+      NEXT_PUBLIC_DASAR: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/pages.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: kirim
+        uses: actions/deploy-pages@v5

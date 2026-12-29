@@ -14,7 +14,7 @@ export function PenjagaAnak() {
   useEffect(() => {
     if (!siap || !modeAnak || lokasi !== "/belajar") return;
     // Satu langkah cadangan di riwayat, diisi lagi setiap kali tombol kembali ditekan.
-    const isi = () => history.pushState(null, "", "/belajar");
+    const isi = () => history.pushState(null, "", location.href);
     isi();
     window.addEventListener("popstate", isi);
     return () => window.removeEventListener("popstate", isi);
